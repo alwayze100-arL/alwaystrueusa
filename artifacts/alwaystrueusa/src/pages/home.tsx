@@ -8,7 +8,7 @@ export default function Home() {
   return (
     <MainLayout>
       {/* Hero Section */}
-      <section className="relative overflow-hidden bg-primary text-primary-foreground py-24 lg:py-32">
+      <section className="relative overflow-hidden bg-primary text-primary-foreground pt-8 pb-12">
         <div className="absolute inset-0 opacity-10 bg-[url('https://images.unsplash.com/photo-1508344928928-7137b29de216?q=80&w=2070&auto=format&fit=crop')] bg-cover bg-center mix-blend-overlay" />
         <div className="absolute inset-0 bg-gradient-to-r from-primary via-primary/95 to-primary/80" />
         <div className="container relative z-10 mx-auto px-4 md:px-6">
@@ -18,21 +18,26 @@ export default function Home() {
             transition={{ duration: 0.6 }}
             className="max-w-3xl"
           >
-            <span className="inline-block py-1 px-3 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-6">
+            <span className="inline-block py-1 px-3 rounded-full bg-secondary text-secondary-foreground text-sm font-semibold tracking-wide mb-3">
               Faith • Unity • Action
             </span>
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6">
-              Being the voice for change and spiritual elevation.
-            </h1>
-            <div className="mb-8">
+
+            {/* Eagle image — near the top */}
+            <div className="mb-4">
               <img
                 src="/eagle-patriotic.png"
                 alt="American Bald Eagle — Patriotic Symbol"
                 className="w-full max-w-2xl rounded-xl shadow-2xl object-cover"
-                style={{ maxHeight: "320px" }}
+                style={{ maxHeight: "260px" }}
               />
             </div>
-            <p className="text-lg md:text-xl text-primary-foreground/90 mb-10 max-w-2xl leading-relaxed">
+
+            {/* Small subtitle heading */}
+            <h6 className="text-sm md:text-base font-serif font-semibold text-primary-foreground/80 tracking-wide mb-4 uppercase">
+              Being the voice for change and spiritual elevation
+            </h6>
+
+            <p className="text-base md:text-lg text-primary-foreground/90 mb-8 max-w-2xl leading-relaxed">
               AlwaysTrueUSA is a politically conservative spiritual think tank dedicated to transcendental spiritual elevation through collective charitable effort and unity through awareness and education.
             </p>
             <div className="flex flex-wrap gap-4">
