@@ -6,3 +6,9 @@ id = "e9kpiqSRnn4XF9WgdJ8xq"
 uri = "file://artifacts/alwaystrueusa/public/logo.png"
 type = "image"
 title = "AlwaysTrueUSA patriotic logo"
+
+[[generated]]
+id = "VMyX3fY_Mj7hZsTW2HW2K"
+uri = "file://attached_assets/generated_images/a_majestic_american_bald_cd4d.png"
+type = "image"
+title = "generated_image"

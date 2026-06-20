@@ -24,6 +24,14 @@ export default function Home() {
             <h1 className="text-4xl md:text-5xl lg:text-6xl font-serif font-bold leading-tight mb-6">
               Being the voice for change and spiritual elevation.
             </h1>
+            <div className="mb-8">
+              <img
+                src="/eagle-patriotic.png"
+                alt="American Bald Eagle — Patriotic Symbol"
+                className="w-full max-w-2xl rounded-xl shadow-2xl object-cover"
+                style={{ maxHeight: "320px" }}
+              />
+            </div>
             <p className="text-lg md:text-xl text-primary-foreground/90 mb-10 max-w-2xl leading-relaxed">
               AlwaysTrueUSA is a politically conservative spiritual think tank dedicated to transcendental spiritual elevation through collective charitable effort and unity through awareness and education.
             </p>
