@@ -33,7 +33,7 @@ export default function Home() {
             </div>
 
             {/* Small subtitle heading */}
-            <h6 className="text-sm md:text-base font-serif font-semibold text-primary-foreground/80 tracking-wide mb-4 uppercase">
+            <h6 className="text-sm md:text-base font-serif font-semibold text-white tracking-wide mb-4 uppercase">
               Being the voice for change and spiritual elevation
             </h6>
 
