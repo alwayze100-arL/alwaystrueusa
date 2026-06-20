@@ -3,20 +3,34 @@ info:
   # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: AlwaysTrueUSA charitable organization portal API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
     description: Health operations
+  - name: donors
+    description: Donor and subscriber management
+  - name: blog
+    description: Community blog posts and ideas
+  - name: news
+    description: News feed items
+  - name: contact
+    description: Contact form submissions
+  - name: donations
+    description: Donation processing and schedules
+  - name: admin
+    description: Admin-only operations
+  - name: stats
+    description: Dashboard statistics
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +38,839 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # Donors / Subscribers
+  /donors:
+    get:
+      operationId: listDonors
+      tags: [donors]
+      summary: List all donors and subscribers
+      parameters:
+        - name: type
+          in: query
+          schema:
+            type: string
+            enum: [donor, subscriber, inquirer, all]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 50
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of donors
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Donor"
+    post:
+      operationId: createDonor
+      tags: [donors]
+      summary: Register a new donor or subscriber
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonorInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donor"
+
+  /donors/{id}:
+    get:
+      operationId: getDonor
+      tags: [donors]
+      summary: Get a single donor
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Donor record
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donor"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateDonor
+      tags: [donors]
+      summary: Update a donor record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonorUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donor"
+    delete:
+      operationId: deleteDonor
+      tags: [donors]
+      summary: Delete a donor record
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # Blog Posts
+  /blog:
+    get:
+      operationId: listBlogPosts
+      tags: [blog]
+      summary: List blog posts and ideas
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [ideas, suggestions, charity, general, all]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+        - name: offset
+          in: query
+          schema:
+            type: integer
+            default: 0
+      responses:
+        "200":
+          description: List of posts
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/BlogPost"
+    post:
+      operationId: createBlogPost
+      tags: [blog]
+      summary: Create a new blog post or idea
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+
+  /blog/{id}:
+    get:
+      operationId: getBlogPost
+      tags: [blog]
+      summary: Get a single blog post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Blog post
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+        "404":
+          description: Not found
+    patch:
+      operationId: updateBlogPost
+      tags: [blog]
+      summary: Update a blog post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BlogPostUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+    delete:
+      operationId: deleteBlogPost
+      tags: [blog]
+      summary: Delete a blog post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  /blog/{id}/approve:
+    post:
+      operationId: approveBlogPost
+      tags: [blog]
+      summary: Admin approve a blog post
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Approved
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/BlogPost"
+
+  # News Feed
+  /news:
+    get:
+      operationId: listNews
+      tags: [news]
+      summary: List news feed items
+      parameters:
+        - name: category
+          in: query
+          schema:
+            type: string
+            enum: [political, charity, pressing_needs, all]
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            default: 20
+      responses:
+        "200":
+          description: News items
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/NewsItem"
+    post:
+      operationId: createNewsItem
+      tags: [news]
+      summary: Add a news item (admin)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/NewsItemInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/NewsItem"
+
+  /news/{id}:
+    delete:
+      operationId: deleteNewsItem
+      tags: [news]
+      summary: Delete a news item (admin)
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
+  # Contact Form
+  /contact:
+    post:
+      operationId: submitContact
+      tags: [contact]
+      summary: Submit a contact form message
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ContactInput"
+      responses:
+        "201":
+          description: Submitted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ContactMessage"
+
+  /contact/messages:
+    get:
+      operationId: listContactMessages
+      tags: [contact]
+      summary: List all contact messages (admin)
+      responses:
+        "200":
+          description: List of messages
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ContactMessage"
+
+  # Donations
+  /donations:
+    get:
+      operationId: listDonations
+      tags: [donations]
+      summary: List all donations (admin)
+      responses:
+        "200":
+          description: List of donations
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Donation"
+    post:
+      operationId: createDonation
+      tags: [donations]
+      summary: Record a donation (used after Stripe payment)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DonationInput"
+      responses:
+        "201":
+          description: Donation recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Donation"
+
+  /donations/checkout:
+    post:
+      operationId: createCheckoutSession
+      tags: [donations]
+      summary: Create a Stripe checkout session for a donation
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CheckoutRequest"
+      responses:
+        "200":
+          description: Checkout session created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CheckoutSession"
+
+  # Stats / Admin Dashboard
+  /stats/summary:
+    get:
+      operationId: getStatsSummary
+      tags: [stats]
+      summary: Get dashboard stats summary
+      responses:
+        "200":
+          description: Summary stats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/StatsSummary"
+
+  /stats/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [stats]
+      summary: Get recent activity feed
+      responses:
+        "200":
+          description: Recent activity
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /stats/donations-by-month:
+    get:
+      operationId: getDonationsByMonth
+      tags: [stats]
+      summary: Get donation totals grouped by month
+      responses:
+        "200":
+          description: Monthly donation totals
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/MonthlyDonation"
+
+  # Admin Calendar Events
+  /admin/events:
+    get:
+      operationId: listCalendarEvents
+      tags: [admin]
+      summary: List calendar events
+      responses:
+        "200":
+          description: Calendar events
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/CalendarEvent"
+    post:
+      operationId: createCalendarEvent
+      tags: [admin]
+      summary: Create a calendar event
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/CalendarEventInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/CalendarEvent"
+
+  /admin/events/{id}:
+    delete:
+      operationId: deleteCalendarEvent
+      tags: [admin]
+      summary: Delete a calendar event
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "204":
+          description: Deleted
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    Donor:
+      type: object
+      required: [id, name, email, type, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        address:
+          type: ["string", "null"]
+        type:
+          type: string
+          enum: [donor, subscriber, inquirer]
+        notes:
+          type: ["string", "null"]
+        donationSchedule:
+          type: ["string", "null"]
+          enum: [one_time, monthly, null]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+
+    DonorInput:
+      type: object
+      required: [name, email, type]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        type:
+          type: string
+          enum: [donor, subscriber, inquirer]
+        notes:
+          type: string
+        donationSchedule:
+          type: string
+          enum: [one_time, monthly]
+
+    DonorUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        type:
+          type: string
+          enum: [donor, subscriber, inquirer]
+        notes:
+          type: string
+        donationSchedule:
+          type: string
+          enum: [one_time, monthly]
+        isActive:
+          type: boolean
+
+    BlogPost:
+      type: object
+      required: [id, title, content, authorName, category, status, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        content:
+          type: string
+        authorName:
+          type: string
+        authorEmail:
+          type: ["string", "null"]
+        category:
+          type: string
+          enum: [ideas, suggestions, charity, general]
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        createdAt:
+          type: string
+        updatedAt:
+          type: string
+
+    BlogPostInput:
+      type: object
+      required: [title, content, authorName, category]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        content:
+          type: string
+          minLength: 1
+        authorName:
+          type: string
+          minLength: 1
+        authorEmail:
+          type: string
+        category:
+          type: string
+          enum: [ideas, suggestions, charity, general]
+
+    BlogPostUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        content:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+
+    NewsItem:
+      type: object
+      required: [id, title, summary, url, category, publishedAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        summary:
+          type: string
+        url:
+          type: ["string", "null"]
+        imageUrl:
+          type: ["string", "null"]
+        source:
+          type: ["string", "null"]
+        category:
+          type: string
+          enum: [political, charity, pressing_needs]
+        publishedAt:
+          type: string
+
+    NewsItemInput:
+      type: object
+      required: [title, summary, category]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        summary:
+          type: string
+          minLength: 1
+        url:
+          type: string
+        imageUrl:
+          type: string
+        source:
+          type: string
+        category:
+          type: string
+          enum: [political, charity, pressing_needs]
+
+    ContactMessage:
+      type: object
+      required: [id, name, email, subject, message, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: ["string", "null"]
+        subject:
+          type: string
+        message:
+          type: string
+        isRead:
+          type: boolean
+        createdAt:
+          type: string
+
+    ContactInput:
+      type: object
+      required: [name, email, subject, message]
+      properties:
+        name:
+          type: string
+          minLength: 1
+        email:
+          type: string
+        phone:
+          type: string
+        subject:
+          type: string
+          minLength: 1
+        message:
+          type: string
+          minLength: 1
+
+    Donation:
+      type: object
+      required: [id, amount, currency, donorName, donorEmail, schedule, status, createdAt]
+      properties:
+        id:
+          type: integer
+        amount:
+          type: number
+        currency:
+          type: string
+        donorName:
+          type: string
+        donorEmail:
+          type: string
+        schedule:
+          type: string
+          enum: [one_time, monthly]
+        status:
+          type: string
+          enum: [pending, completed, failed, cancelled]
+        stripeSessionId:
+          type: ["string", "null"]
+        cryptoType:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    DonationInput:
+      type: object
+      required: [amount, currency, donorName, donorEmail, schedule]
+      properties:
+        amount:
+          type: number
+        currency:
+          type: string
+        donorName:
+          type: string
+          minLength: 1
+        donorEmail:
+          type: string
+        schedule:
+          type: string
+          enum: [one_time, monthly]
+        stripeSessionId:
+          type: string
+        cryptoType:
+          type: string
+        status:
+          type: string
+          enum: [pending, completed, failed, cancelled]
+
+    CheckoutRequest:
+      type: object
+      required: [amount, donorName, donorEmail, schedule]
+      properties:
+        amount:
+          type: integer
+          description: Amount in cents
+        donorName:
+          type: string
+          minLength: 1
+        donorEmail:
+          type: string
+        schedule:
+          type: string
+          enum: [one_time, monthly]
+
+    CheckoutSession:
+      type: object
+      required: [sessionId, url]
+      properties:
+        sessionId:
+          type: string
+        url:
+          type: string
+
+    StatsSummary:
+      type: object
+      required: [totalDonors, totalDonations, totalRaised, pendingBlogPosts, unreadMessages, activeSubscribers]
+      properties:
+        totalDonors:
+          type: integer
+        totalDonations:
+          type: integer
+        totalRaised:
+          type: number
+        pendingBlogPosts:
+          type: integer
+        unreadMessages:
+          type: integer
+        activeSubscribers:
+          type: integer
+
+    ActivityItem:
+      type: object
+      required: [id, type, description, createdAt]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+          enum: [donation, donor_signup, blog_post, contact_message]
+        description:
+          type: string
+        amount:
+          type: ["number", "null"]
+        createdAt:
+          type: string
+
+    MonthlyDonation:
+      type: object
+      required: [month, total, count]
+      properties:
+        month:
+          type: string
+        total:
+          type: number
+        count:
+          type: integer
+
+    CalendarEvent:
+      type: object
+      required: [id, title, date, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        date:
+          type: string
+        description:
+          type: ["string", "null"]
+        type:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    CalendarEventInput:
+      type: object
+      required: [title, date]
+      properties:
+        title:
+          type: string
+          minLength: 1
+        date:
+          type: string
+        description:
+          type: string
+        type:
+          type: string

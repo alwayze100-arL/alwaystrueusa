@@ -1,0 +1,8 @@
+uploads = []
+outputs = []
+
+[[generated]]
+id = "e9kpiqSRnn4XF9WgdJ8xq"
+uri = "file://artifacts/alwaystrueusa/public/logo.png"
+type = "image"
+title = "AlwaysTrueUSA patriotic logo"
