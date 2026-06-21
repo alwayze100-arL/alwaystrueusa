@@ -153,7 +153,7 @@ export default function Contribute() {
                   <div>
                     <span className="text-xs font-bold text-foreground uppercase">BTC Address:</span>
                     <code className="block p-2 bg-background border rounded text-xs mt-1 break-all">
-                      bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh
+                      bc1qtptsnzn4whwzsedha9atm8h26cq3mkrthsqzmq
                     </code>
                   </div>
                   <div>
