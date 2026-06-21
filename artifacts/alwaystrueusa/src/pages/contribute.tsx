@@ -159,7 +159,7 @@ export default function Contribute() {
                   <div>
                     <span className="text-xs font-bold text-foreground uppercase">ETH Address:</span>
                     <code className="block p-2 bg-background border rounded text-xs mt-1 break-all">
-                      0x71C7656EC7ab88b098defB751B7401B5f6d8976F
+                      0xBc10E56090dD5eDD6f913f2ac317312e9f8e7625
                     </code>
                   </div>
                 </div>
